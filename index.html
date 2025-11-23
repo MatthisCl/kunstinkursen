@@ -35,6 +35,28 @@
             transform: translateY(-2px);
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
         }
+        /* Definiere das Header-Hintergrundbild in CSS für bessere Kontrolle */
+        .header-bg {
+            background-image: url('images/strand_meer.jpg');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        .header-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            /* Hintergrund-Farbverlauf für besseren Kontrast */
+            background: linear-gradient(to bottom, rgba(235, 215, 115, 0.4) 0%, rgba(245, 245, 244, 0.8) 100%);
+            z-index: 10;
+        }
+        .header-content {
+            position: relative;
+            z-index: 20;
+        }
     </style>
 </head>
 <body class="bg-sand text-stone-600 font-sans leading-relaxed antialiased selection:bg-sea-med selection:text-sea-deep">
@@ -52,8 +74,8 @@
         </div>
     </nav>
 
-    <header class="relative pt-32 pb-20 md:pt-48 md:pb-32 px-6 text-center bg-gradient-to-b from-sea-light to-sand">
-        <div class="max-w-3xl mx-auto">
+    <header class="header-bg pt-32 pb-20 md:pt-48 md:pb-32 px-6 text-center">
+        <div class="max-w-3xl mx-auto header-content">
             
             <div class="mb-8">
                 <img src="images/logo.png" alt="Logo Inselimpressionen" class="mx-auto h-24 w-auto object-contain">
@@ -113,28 +135,46 @@
                     </ul>
                 </div>
             </div>
-        </div>
+
+            <div class="mt-16 text-center">
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="rounded-xl overflow-hidden shadow-lg border border-stone-200">
+                        <img src="images/strandkoerbe.jpg" alt="Strandkörbe und Dünen" class="w-full h-full object-cover">
+                    </div>
+                    <div class="rounded-xl overflow-hidden shadow-lg border border-stone-200">
+                        <img src="images/wasserlandschaft.jpg" alt="Weite Landschaft mit Wasser und Horizont" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+            </div>
     </section>
 
     <section id="ort" class="py-24 px-6 bg-white">
         <div class="max-w-3xl mx-auto text-center">
             <h2 class="text-3xl font-serif text-stone-800 mb-8">Wohnen & Atelier</h2>
             
-            <div class="bg-sand/30 p-8 rounded-3xl border border-stone-100">
+            <div class="bg-sand/30 p-8 rounded-3xl border border-stone-100 text-left">
                 <p class="mb-6 text-lg text-stone-600 leading-relaxed">
                     <strong>Die Unterkunft:</strong> Es gibt die Möglichkeit, ein Zimmer in der Früstückspension <em>Villa Friede</em>, einer charmanten Jugendstilvilla in Wyk auf Föhr zu reservieren. Sie liegt zentral und dennoch ruhig – nur wenige Gehminuten von der Fußgängerzone und Strandpromenade entfernt.
                     Die stilvoll eingerichteten Einzel- und Doppelzimmer bieten den idealen Rückzugsort nach einem kreativen Maltag.
                 </p>
-                
+                <div class="mb-8 rounded-xl overflow-hidden shadow-md border border-stone-200">
+                    <img src="images/haus.jpg" alt="Atelier Raum" class="w-full h-auto object-cover">
+                </div>
                 <p class="mb-8 text-lg text-stone-600 leading-relaxed">
                     <strong>Das Atelier:</strong> Unser lichtdurchflutetes Atelier befindet sich im malerischen Friesendorf Nieblum, das mit seinen kopftsteingepflasterten Gassen, reetgedeckten Kapitäns- und Fischerhäusern, der Kirche mit seinen "sprechenden Grabsteinen" und seiner bewegten Geschichte vielfältige Motive bietet.
                     Verschiedene Cafés, kleine Läden und das nahegelegene Strandbistro mit Meer und Wattblick laden zu erholsamen Pausen ein. Im Atelier steht außerdem eine kleine Teeküche zur Verfügung. 
                 </p>
+                <div class="mb-8 rounded-xl overflow-hidden shadow-md border border-stone-200">
+                    <img src="images/atelier.jpg" alt="Atelier Raum" class="w-full h-auto object-cover">
+                </div>
 
-                <a href="https://www.villafriede.de" target="_blank" class="btn-hover inline-flex items-center gap-2 px-8 py-3 bg-white text-stone-700 rounded-full font-medium shadow-sm hover:bg-sea-med hover:text-sea-deep border border-stone-200">
-                    Zur Website Villa Friede
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-                </a>
+                <div class="text-center">
+                    <a href="https://www.villafriede.de" target="_blank" class="btn-hover inline-flex items-center gap-2 px-8 py-3 bg-white text-stone-700 rounded-full font-medium shadow-sm hover:bg-sea-med hover:text-sea-deep border border-stone-200">
+                        Zur Website Villa Friede
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                    </a>
+                </div>
             </div>
         </div>
     </section>
@@ -210,7 +250,7 @@
                         </li>
                     </ul>
                     <div class="mt-6 text-center">
-                         <a href="https://www.faehre.de" target="_blank" class="text-sea-deep hover:underline text-sm">Infos zur Fähre ↗</a>
+                           <a href="https://www.faehre.de" target="_blank" class="text-sea-deep hover:underline text-sm">Infos zur Fähre ↗</a>
                     </div>
                 </div>
             </div>
