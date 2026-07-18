@@ -6,27 +6,7 @@
     <title>Inselimpressionen Föhr - Kreativreise 2026</title>
     <link rel="icon" href="images/logo.png" type="image/png">
     <meta name="description" content="Zeichen- und Aquarellkurs auf Föhr. Eine Kreativreise für Anfänger und Fortgeschrittene im April 2026.">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'sand': '#f5f5f4',      // Stone-100
-                        'sand-dark': '#e7e5e4', // Stone-200
-                        'sea-light': '#ebd773', // Teal-100
-                        'sea-med': '#99f6e4',   // Teal-200
-                        'sea-deep': '#7958c2',  // Teal-700
-                        'soft-rose': '#ffe4e6', // Rose-100
-                    },
-                    fontFamily: {
-                        sans: ['Helvetica Neue', 'Arial', 'sans-serif'],
-                        serif: ['Georgia', 'serif'],
-                    }
-                }
-            }
-        }
-    </script>
+    <link rel="stylesheet" href="styles.css">
     <style>
         /* Sanfte Übergänge für Buttons */
         .btn-hover {
@@ -300,8 +280,8 @@
 
     <footer class="bg-stone-800 text-stone-400 py-12 px-6 text-sm">
         <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-8">
-            <div>
-                <h4 class="text-white font-serif text-lg mb-4">Impressum</h4>
+            <div id="impressum">
+                <h4 class="text-white font-serif text-lg mb-4">Kontakt & Impressum</h4>
                 <p class="mb-2">
                     <strong>Angaben gemäß § 5 TMG</strong><br>
                     Christiane Clausen<br>
@@ -311,25 +291,13 @@
                 <p class="mb-2">
                     <strong>Kontakt:</strong><br>
                     Tel.: 04522-500452<br>
-                    E-Mail:
-                    kreativinkursen@gmx.de<br>
-                    Datenschutzerklärung<br>
-                    1. Erhebung und Speicherung personenbezogener Daten:<br>
-                    Beim Besuch dieser Website werden keine personenbezogenen Daten durch den Betreiber
-                    gespeichert. Der Hosting-Anbieter kann jedoch automatisch Server-Logfiles erheben.<br>
-                    2. Kontaktaufnahme per E-Mail:<br>
-                    Wenn Sie mir per E-Mail eine Anfrage senden, werden die darin enthaltenen personenbezogenen
-                    Daten verarbeitet. Rechtsgrundlagen: Art. 6 Abs. 1 lit. b DSGVO, Art. 6 Abs. 1 lit. f DSGVO.<br>
-                    3. Weitergabe von Daten:<br>
-                    Eine Weitergabe personenbezogener Daten findet grundsätzlich nicht statt.<br>
-                    4. Ihre Rechte:<br>
-                    Sie haben das Recht, Auskunft über die zu Ihrer Person gespeicherten Daten zu erhalten. 
-                    Darüber hinaus können Sie die Berichtigung, Löschung oder Einschränkung der Verarbeitung Ihrer Daten verlangen.
-                    Ihnen steht außerdem das Recht auf Datenübertragbarkeit sowie das Recht auf Widerruf und Widerspruch zu.
-                    
-
-
+                    E-Mail: <a href="mailto:kreativinkursen@gmx.de" class="hover:text-white transition">kreativinkursen@gmx.de</a>
                 </p>
+            </div>
+            <div>
+                <h4 class="text-white font-serif text-lg mb-4">Rechtliches</h4>
+                <a href="datenschutz.html" class="block mb-2 hover:text-white transition">Datenschutzerklärung</a>
+                <a href="#impressum" class="block mb-2 hover:text-white transition">Impressum</a>
             </div>
         </div>
     </footer>
